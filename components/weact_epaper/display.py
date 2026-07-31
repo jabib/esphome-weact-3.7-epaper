@@ -45,7 +45,7 @@ async def to_code(config):
     cg.add(var.set_buffer_size(416 * 240 // 8))
     
     if CONF_LAMBDA in config:
-        # Используем ссылку на DisplayBuffer через &it
+        # Use a reference to DisplayBuffer via &it
         lambda_ = await cg.process_lambda(
             config[CONF_LAMBDA], [(display.DisplayBuffer, "&it")], return_type=cg.void
         )
