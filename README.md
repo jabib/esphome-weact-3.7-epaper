@@ -1,9 +1,9 @@
 # ESPHome Component for WeAct Studio 3.7" E-Paper Display
 
 
-Поддержка чб дисплея WeAct Studio 3.7" 416x240 с контроллером UC8253. При тестах использовалась плата ESP32-C3 Supermini.
+B&W display support WeAct Studio 3.7" 416x240 with UC8253 controller. An ESP32-C3 Supermini board was used for the tests.
 
-## Подключение
+## Connection
 
 | Display | ESP32 |
 |---------|-------|
@@ -16,13 +16,13 @@
 | VCC     | 3.3V/5V |
 | GND     | GND |
 
-## Использование
+## Usage
 
 ```yaml
 external_components:
-  - source: github://Jdjdiwijhdhd/esphome-weact-3.7-epaper
+  - source: github://jabib/esphome-weact-3.7-epaper
 
-# Настройка SPI
+# Setting SPI
 spi:
   clk_pin: 6
   mosi_pin: 7
@@ -33,10 +33,10 @@ display:
     dc_pin: 5
     busy_pin: 3
     reset_pin: 2
-    rotation: 0 # повороты 1 - 90 градусов, 2 - 180, 3 - 270
-    update_interval: 30s # периоды обновления дисплея
+    rotation: 0 # rotations: 1 - 90 degrees, 2 - 180, 3 - 270
+    update_interval: 30s # display refresh period
 ```
-## Результат
-![PXL_20260404_203116256](https://github.com/Jdjdiwijhdhd/esphome-weact-3.7-epaper/blob/master/images/PXL_20260404_203116256.jpg)
+## Result
+![PXL_20260404_203116256](https://github.com/jabib/esphome-weact-3.7-epaper/blob/master/images/PXL_20260404_203116256.jpg)
 
-Ссылка на репозиторий WeAct https://github.com/WeActStudio/WeActStudio.EpaperModule
+Repository Link: WeAct https://github.com/WeActStudio/WeActStudio.EpaperModule
