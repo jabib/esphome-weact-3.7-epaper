@@ -12,26 +12,26 @@ esp32:
     type: arduino
     version: recommended
 
-# Подключаем репозиторий
+# Adding custom repository
 external_components:
-  - source: github://Jdjdiwijhdhd/esphome-weact-3.7-epaper
+  - source: github://jabib/esphome-weact-3.7-epaper
     components: [ weact_epaper ]
-    refresh: 0s  # Не кешировать для отладки
+    refresh: 0s  # Do not cache for debugging
 
 logger:
   hardware_uart: USB_SERIAL_JTAG
   level: DEBUG
 
-# API для Home Assistant (опционально)
+# API for Home Assistant (optional)
 api:
   encryption:
-    key: "api_key"  # Замените при необходимости
+    key: "api_key"  # Replace if necessary
 
 ota:
   - platform: esphome
     password: "ota"
 
-# Wi-Fi настройки
+# Wi-Fi settings
 wifi:
   ssid: "wi-fi"
   password: "password"
@@ -44,12 +44,12 @@ captive_portal:
 web_server:
   port: 80
 
-# Настройка SPI
+# Setting SPI
 spi:
   clk_pin: 6
   mosi_pin: 7
 
-# Конфигурация дисплея
+# Display configuration
 display:
   - platform: weact_epaper
     cs_pin: 0
@@ -75,7 +75,7 @@ display:
       it.print(10, it.get_height() - 20, id(small_font), COLOR_ON, uptime_str);
       it.rectangle(0, 0, it.get_width(), it.get_height(), COLOR_ON);
 
-# Шрифты
+# Fonts
 font:
   - file: "gfonts://Roboto"
     id: title_font
@@ -89,7 +89,7 @@ font:
     id: small_font
     size: 10
 
-# Датчики
+# Sensors
 sensor:
   - platform: uptime
     name: "Uptime"
