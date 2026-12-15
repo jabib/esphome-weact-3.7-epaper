@@ -25,7 +25,8 @@ CONFIG_SCHEMA = (
 
 async def to_code(config):
     var = cg.new_Pvariable(config[CONF_ID])
-    await cg.register_component(var, config)
+    # register_display() registers the component. Calling cg.register_component()
+    # here as well registers the same ID twice and causes code generation to fail.
     await display.register_display(var, config)
     await spi.register_spi_device(var, config)
 
