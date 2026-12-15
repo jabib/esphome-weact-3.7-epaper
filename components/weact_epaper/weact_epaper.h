@@ -1,6 +1,6 @@
 #pragma once
 
-#include "epaper_spi_uc8253.h"
+#include "../epaper_spi/epaper_spi_ultrachip.h"
 
 namespace esphome::weact_epaper {
 
