@@ -7,7 +7,7 @@ from esphome.const import CONF_BUSY_PIN, CONF_DC_PIN, CONF_ID, CONF_RESET_PIN
 # Load ESPHome's shared e-paper SPI implementation. It supplies EPaperBase,
 # EPaperUltraChip, and their corresponding C++ source files.
 DEPENDENCIES = ["spi"]
-AUTO_LOAD = ["display", "epaper_spi"]
+AUTO_LOAD = ["display"]
 
 weact_epaper_ns = cg.esphome_ns.namespace("weact_epaper")
 WeActEPaper = weact_epaper_ns.class_("WeActEPaper", cg.PollingComponent, display.DisplayBuffer)
