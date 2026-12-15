@@ -1,6 +1,6 @@
 #pragma once
 
-#include "epaper_spi.h"
+#include "../epaper_spi/epaper_spi.h"
 
 namespace esphome::epaper_spi {
 
