@@ -4,8 +4,10 @@ from esphome import pins
 from esphome.components import display, spi
 from esphome.const import CONF_BUSY_PIN, CONF_DC_PIN, CONF_ID, CONF_RESET_PIN
 
+# Load ESPHome's shared e-paper SPI implementation. It supplies EPaperBase,
+# EPaperUltraChip, and their corresponding C++ source files.
 DEPENDENCIES = ["spi"]
-AUTO_LOAD = ["display"]
+AUTO_LOAD = ["display", "epaper_spi"]
 
 weact_epaper_ns = cg.esphome_ns.namespace("weact_epaper")
 WeActEPaper = weact_epaper_ns.class_("WeActEPaper", cg.PollingComponent, display.DisplayBuffer)
@@ -25,8 +27,7 @@ CONFIG_SCHEMA = (
 
 async def to_code(config):
     var = cg.new_Pvariable(config[CONF_ID])
-    # register_display() registers the component. Calling cg.register_component()
-    # here as well registers the same ID twice and causes code generation to fail.
+    # register_display() also registers the component; do not register var twice.
     await display.register_display(var, config)
     await spi.register_spi_device(var, config)
 
