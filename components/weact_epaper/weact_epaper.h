@@ -1,5 +1,7 @@
 #pragma once
 
+#include "esphome/core/component.h"
+#include "esphome/components/display/display_buffer.h"
 #include "epaper_spi_uc8253.h"
 
 namespace esphome::weact_epaper {
