@@ -1,6 +1,6 @@
 #pragma once
 
-#include "esphome/components/epaper_spi/epaper_spi_ultrachip.h"
+#include "epaper_spi_ultrachip.h"
 
 namespace esphome::epaper_spi {
 
