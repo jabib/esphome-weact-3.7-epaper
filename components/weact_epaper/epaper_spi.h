@@ -1,6 +1,6 @@
 #pragma once
 
-#include "colorconv.h"
+#include "esphome/components/epaper_spi/colorconv.h"
 #include "esphome/components/display/display.h"
 #include "esphome/components/spi/spi.h"
 #include "esphome/components/split_buffer/split_buffer.h"
